@@ -1,0 +1,45 @@
+# Example Harbor Registry Configuration with Unpack Storage Driver
+# This configuration demonstrates how to use the custom unpack storage driver
+
+version: 0.1
+log:
+  level: info
+  formatter: text
+  fields:
+    service: registry
+
+storage:
+  # Use the custom unpack storage driver
+  unpack:
+    # Root directory where unpacked blobs will be stored
+    rootdirectory: /storage
+  
+  # Optional: Configure cache for better performance
+  cache:
+    blobdescriptor: inmemory
+  
+  # Optional: Configure delete settings
+  delete:
+    enabled: true
+
+http:
+  addr: :5000
+  headers:
+    X-Content-Type-Options: [nosniff]
+
+health:
+  storagedriver:
+    enabled: true
+    interval: 10s
+    threshold: 3
+
+# Example with additional middleware (optional)
+# middleware:
+#   storage:
+#     - name: cloudfront
+#       options:
+#         baseurl: https://my.cloudfronted.domain.com/
+#         privatekey: /path/to/pem
+#         keypairid: cloudfrontkeypairid
+#         duration: 3000s
+

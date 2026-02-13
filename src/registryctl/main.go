@@ -42,6 +42,7 @@ import (
 	_ "github.com/goharbor/harbor/src/pkg/config/inmemory"
 	"github.com/goharbor/harbor/src/registryctl/config"
 	"github.com/goharbor/harbor/src/registryctl/handlers"
+	_ "github.com/goharbor/harbor/src/registryctl/storage/driver/unpack"
 )
 
 // RegistryCtl for registry controller
